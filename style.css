@@ -1,0 +1,238 @@
+@import url("https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap");
+
+:root {
+  /* Primary Colors */
+  --teal-500: hsl(179, 62%, 43%);
+  --green-400: hsl(71, 73%, 54%);
+
+  /* Neutral Colors */
+  --teal-100: hsl(204, 43%, 93%);
+  --gray-500: hsl(218, 22%, 67%);
+
+  /* Typography */
+  --font-main: "Karla", sans-serif;
+  --font-size-body: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: var(--font-size-body);
+  background-color: var(--teal-100);
+  color: var(--gray-500);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dark-mode {
+  background-color: rgba(10, 10, 10, 0.9) !important;
+}
+
+.container {
+  max-width: 375px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 0 1.5rem;
+  font-family: var(--font-main);
+  box-shadow: 0 5px 15px rgba(2, 200, 249, 0.4);
+  border-radius: 0.5rem;
+}
+
+.card-title {
+  background-color: white;
+  padding: 1rem;
+  text-align: left;
+  border-radius: 0.5rem 0.5rem 0 0;
+  width: 100%;
+}
+
+h1 {
+  font-size: 1.3rem;
+  color: var(--teal-500);
+  margin-bottom: 1rem;
+}
+
+.card-title p:first-of-type {
+  font-size: 1.2rem;
+  color: var(--green-400);
+}
+
+.card-title p:last-of-type {
+  font-size: 0.9rem;
+  line-height: 1.5rem;
+  margin-top: 1rem;
+  color: var(--gray-500);
+}
+
+.card-price-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+
+.price {
+  background-color: var(--teal-500);
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+
+.price h2 {
+  font-size: 1rem;
+  color: var(--teal-100);
+  margin-top: 0.7rem;
+}
+
+.div-price {
+  display: flex;
+  margin-top: 1rem;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.div-price span {
+  font-size: 3rem;
+  font-weight: 600;
+}
+
+.div-price p {
+  margin-left: 1rem;
+  color: var(--teal-100);
+  opacity: 0.8;
+}
+
+.price p {
+  margin-top: 1rem;
+  font-size: 0.995rem;
+  color: var(--teal-100);
+}
+
+button {
+  background-color: var(--green-400);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.95rem 0;
+  border-radius: 0.3rem;
+  margin-top: 1.5rem;
+  border: none;
+  outline: none;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-bottom: 0.6rem;
+  box-shadow: 0 5px 15px rgba(191, 223, 56, 0.4);
+}
+
+button:hover {
+  background-color: aquamarine;
+  box-shadow: 0 8px 20px rgba(191, 223, 56, 0.5);
+}
+
+button:active {
+  transform: translateY(5px);
+}
+
+.footer {
+  padding: 1rem;
+  background-color: hsl(179, 62%, 50%);
+  color: white;
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.footer h2 {
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+ul {
+  margin-top: 1rem;
+  list-style: none;
+}
+
+li {
+  margin-bottom: 0.3rem;
+  color: var(--teal-100);
+  font-size: 0.8rem;
+}
+
+@media (min-width: 600px) {
+  .container {
+    display: grid;
+    gap: 0;
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 635px;
+  }
+
+  .card-title {
+    grid-column: span 2;
+    padding: 2.5rem 1rem 2rem 2.5rem;
+  }
+
+  .card-price-footer {
+    grid-column: span 2;
+    grid-template-columns: 1fr 1fr;
+    display: grid;
+  }
+
+  .price {
+    border-radius: 0 0 0 0.5rem;
+    padding: 2rem;
+  }
+
+  .price h2 {
+    font-size: 1.2rem;
+  }
+
+  .footer {
+    border-radius: 0 0 0.5rem 0;
+    padding: 2rem;
+  }
+
+  .footer h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-title p:last-of-type {
+    font-size: 1.04rem;
+  }
+
+  li {
+    font-size: 0.95rem;
+  }
+}
+
+/* Khi ở chế độ tối, đổi nền của cả trang */
+body.dark-mode {
+  background-color: #1a1a1a !important;
+}
+
+/* Quan trọng: Đổi màu cái hộp trắng của mày */
+body.dark-mode .card-title {
+  background-color: #2d2d2d;
+  color: white;
+}
+
+/* Đổi màu phần footer cho nó bớt chói */
+body.dark-mode .footer {
+  background-color: #252525;
+}
+
+/* Đổi luôn mấy cái chữ p cho dễ đọc */
+body.dark-mode p {
+  color: #ccc;
+}
